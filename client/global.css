@@ -1,0 +1,634 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Inter", sans-serif;
+    background: linear-gradient(
+      135deg,
+      #0f1419 0%,
+      #1a202c 25%,
+      #2d3748 50%,
+      #1a365d 75%,
+      #2c5282 100%
+    );
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* iOS 26 Prismatic animated background with aurora effects */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(
+        circle at 30% 70%,
+        rgba(139, 69, 255, 0.15) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 70% 30%,
+        rgba(0, 255, 255, 0.12) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 20% 20%,
+        rgba(255, 20, 147, 0.1) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        circle at 80% 80%,
+        rgba(0, 255, 127, 0.08) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(138, 43, 226, 0.06) 0%,
+        transparent 70%
+      );
+    z-index: -2;
+    animation: prismaticPulse 15s ease-in-out infinite;
+  }
+
+  /* Enhanced prismatic water waves with rainbow refractions */
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 400%;
+    height: 100%;
+    background: linear-gradient(
+      45deg,
+      transparent 20%,
+      rgba(139, 69, 255, 0.03) 25%,
+      rgba(0, 255, 255, 0.04) 30%,
+      transparent 35%,
+      transparent 60%,
+      rgba(255, 20, 147, 0.03) 65%,
+      rgba(0, 255, 127, 0.02) 70%,
+      transparent 75%
+    );
+    z-index: -1;
+    animation: prismaticFlow 12s linear infinite;
+  }
+
+  @keyframes prismaticPulse {
+    0%,
+    100% {
+      opacity: 0.7;
+      transform: scale(1) rotate(0deg);
+      filter: hue-rotate(0deg);
+    }
+    25% {
+      opacity: 0.9;
+      transform: scale(1.02) rotate(1deg);
+      filter: hue-rotate(90deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.01) rotate(-0.5deg);
+      filter: hue-rotate(180deg);
+    }
+    75% {
+      opacity: 0.8;
+      transform: scale(1.03) rotate(0.5deg);
+      filter: hue-rotate(270deg);
+    }
+  }
+
+  @keyframes prismaticFlow {
+    0% {
+      transform: translateX(-75%) translateY(-3px) rotate(0.5deg);
+    }
+    50% {
+      transform: translateX(-25%) translateY(3px) rotate(-0.5deg);
+    }
+    100% {
+      transform: translateX(0%) translateY(-2px) rotate(0.3deg);
+    }
+  }
+}
+
+@layer components {
+  /* iOS 26 Prismatic Glass morphism base class */
+  .glass {
+    backdrop-filter: blur(40px) saturate(220%) brightness(0.6);
+    background: rgba(15, 25, 45, 0.9);
+    border: 1px solid;
+    border-image: linear-gradient(
+        45deg,
+        rgba(139, 69, 255, 0.6),
+        rgba(0, 255, 255, 0.5),
+        rgba(255, 20, 147, 0.6),
+        rgba(0, 255, 127, 0.5)
+      )
+      1;
+    border-radius: 2rem;
+    box-shadow:
+      0 8px 32px 0 rgba(139, 69, 255, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 4px 16px 0 rgba(0, 255, 255, 0.2);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass:hover {
+    background: rgba(25, 35, 55, 0.95);
+    transform: translateY(-10px) scale(1.02);
+    box-shadow:
+      0 20px 60px 0 rgba(139, 69, 255, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 8px 32px 0 rgba(0, 255, 255, 0.3),
+      0 0 40px rgba(255, 20, 147, 0.2);
+    border-image: linear-gradient(
+        45deg,
+        rgba(139, 69, 255, 0.8),
+        rgba(0, 255, 255, 0.7),
+        rgba(255, 20, 147, 0.8),
+        rgba(0, 255, 127, 0.7)
+      )
+      1;
+  }
+
+  .glass::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      rgba(139, 69, 255, 0.1),
+      transparent
+    );
+    transition: left 0.8s ease;
+  }
+
+  .glass:hover::before {
+    left: 100%;
+  }
+
+  /* Enhanced prismatic aqua glass with rainbow edges */
+  .glass-aqua {
+    backdrop-filter: blur(45px) saturate(250%) brightness(0.7);
+    background: rgba(0, 40, 60, 0.9);
+    border: 2px solid;
+    border-image: linear-gradient(
+        45deg,
+        rgba(0, 255, 255, 0.7),
+        rgba(139, 69, 255, 0.6),
+        rgba(0, 255, 127, 0.7),
+        rgba(255, 20, 147, 0.6)
+      )
+      1;
+    border-radius: 2rem;
+    box-shadow:
+      0 12px 40px 0 rgba(0, 255, 255, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 6px 20px 0 rgba(139, 69, 255, 0.2),
+      0 0 30px rgba(0, 255, 127, 0.2);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-aqua:hover {
+    background: rgba(0, 50, 70, 0.95);
+    transform: translateY(-12px) scale(1.03);
+    box-shadow:
+      0 25px 80px 0 rgba(0, 255, 255, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 12px 40px 0 rgba(139, 69, 255, 0.3),
+      0 0 60px rgba(0, 255, 127, 0.3);
+    border-image: linear-gradient(
+        45deg,
+        rgba(0, 255, 255, 0.9),
+        rgba(139, 69, 255, 0.8),
+        rgba(0, 255, 127, 0.9),
+        rgba(255, 20, 147, 0.8)
+      )
+      1;
+  }
+
+  .glass-aqua::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(
+      circle,
+      rgba(0, 255, 255, 0.3) 0%,
+      rgba(139, 69, 255, 0.2) 30%,
+      transparent 70%
+    );
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.8s ease;
+  }
+
+  .glass-aqua:active::after {
+    width: 400px;
+    height: 400px;
+  }
+
+  /* Prismatic emergency glass with aurora pulse */
+  .glass-emergency {
+    backdrop-filter: blur(45px) saturate(280%) brightness(0.8);
+    background: rgba(60, 20, 40, 0.9);
+    border: 2px solid;
+    border-image: linear-gradient(
+        45deg,
+        rgba(255, 0, 0, 0.7),
+        rgba(255, 20, 147, 0.6),
+        rgba(255, 69, 0, 0.7),
+        rgba(220, 20, 60, 0.6)
+      )
+      1;
+    border-radius: 2rem;
+    box-shadow:
+      0 12px 40px 0 rgba(255, 20, 147, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 0 30px rgba(255, 0, 0, 0.5);
+    animation: prismaticEmergencyPulse 1.5s ease-in-out infinite;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-emergency::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+      from 0deg,
+      transparent,
+      rgba(255, 20, 147, 0.1),
+      rgba(255, 0, 0, 0.1),
+      transparent
+    );
+    animation: prismaticEmergencyRotate 3s linear infinite;
+  }
+
+  /* Enhanced prismatic neon glass */
+  .glass-neon {
+    backdrop-filter: blur(50px) saturate(300%) brightness(0.8);
+    background: rgba(40, 20, 60, 0.9);
+    border: 2px solid;
+    border-image: linear-gradient(
+        45deg,
+        rgba(139, 69, 255, 0.8),
+        rgba(75, 0, 130, 0.7),
+        rgba(138, 43, 226, 0.8),
+        rgba(147, 0, 211, 0.7)
+      )
+      1;
+    border-radius: 2rem;
+    box-shadow:
+      0 15px 50px 0 rgba(139, 69, 255, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 0 40px rgba(138, 43, 226, 0.3);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Light glass variant */
+  .glass-light {
+    backdrop-filter: blur(30px) saturate(180%) brightness(0.6);
+    background: rgba(20, 30, 50, 0.7);
+    border: 1px solid rgba(139, 69, 255, 0.3);
+    border-radius: 1rem;
+    box-shadow:
+      0 4px 16px 0 rgba(139, 69, 255, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-light:hover {
+    background: rgba(30, 40, 60, 0.8);
+    border-color: rgba(139, 69, 255, 0.5);
+    box-shadow:
+      0 6px 20px 0 rgba(139, 69, 255, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Medium glass variant */
+  .glass-medium {
+    backdrop-filter: blur(35px) saturate(200%) brightness(0.7);
+    background: rgba(25, 35, 55, 0.8);
+    border: 1px solid rgba(0, 255, 255, 0.4);
+    border-radius: 1rem;
+    box-shadow:
+      0 6px 20px 0 rgba(0, 255, 255, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-medium:hover {
+    background: rgba(35, 45, 65, 0.9);
+    border-color: rgba(0, 255, 255, 0.6);
+    box-shadow:
+      0 8px 24px 0 rgba(0, 255, 255, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* Enhanced water ripple effect with prismatic colors */
+  .ripple {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ripple::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(0, 255, 255, 0.6) 0%,
+      rgba(139, 69, 255, 0.4) 30%,
+      rgba(255, 20, 147, 0.3) 60%,
+      transparent 80%
+    );
+    transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+  }
+
+  .ripple:active::before {
+    width: 500px;
+    height: 500px;
+    opacity: 1;
+  }
+
+  .ripple:active {
+    transform: scale(0.98);
+  }
+
+  /* Prismatic text glow */
+  .text-prismatic {
+    background: linear-gradient(45deg, #8b45ff, #00ffff, #ff1493, #00ff7f);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: prismaticTextGlow 3s ease-in-out infinite;
+  }
+
+  /* Developer/Admin glow effect */
+  .admin-glow {
+    animation: prismaticAdminGlow 4s ease-in-out infinite;
+  }
+
+  @keyframes prismaticEmergencyPulse {
+    0%,
+    100% {
+      box-shadow:
+        0 12px 40px 0 rgba(255, 20, 147, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 0 30px rgba(255, 0, 0, 0.4);
+    }
+    50% {
+      box-shadow:
+        0 20px 60px 0 rgba(255, 20, 147, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 0 60px rgba(255, 0, 0, 0.8);
+      transform: scale(1.02);
+    }
+  }
+
+  @keyframes prismaticEmergencyRotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes prismaticTextGlow {
+    0%,
+    100% {
+      background-position: 0% 50%;
+      text-shadow: 0 0 20px rgba(139, 69, 255, 0.5);
+    }
+    50% {
+      background-position: 100% 50%;
+      text-shadow: 0 0 30px rgba(0, 255, 255, 0.7);
+    }
+  }
+
+  @keyframes prismaticAdminGlow {
+    0%,
+    100% {
+      box-shadow:
+        0 0 30px rgba(139, 69, 255, 0.4),
+        0 0 60px rgba(0, 255, 255, 0.2);
+    }
+    50% {
+      box-shadow:
+        0 0 50px rgba(139, 69, 255, 0.7),
+        0 0 100px rgba(0, 255, 255, 0.4);
+    }
+  }
+
+  /* Floating animation with prismatic effects */
+  .float {
+    animation: prismaticFloat 8s ease-in-out infinite;
+  }
+
+  .float-delayed {
+    animation: prismaticFloat 8s ease-in-out infinite 1.5s;
+  }
+
+  .float-delayed-2 {
+    animation: prismaticFloat 8s ease-in-out infinite 3s;
+  }
+
+  @keyframes prismaticFloat {
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+      filter: hue-rotate(0deg);
+    }
+    25% {
+      transform: translateY(-15px) rotate(0.5deg);
+      filter: hue-rotate(90deg);
+    }
+    50% {
+      transform: translateY(-8px) rotate(-0.3deg);
+      filter: hue-rotate(180deg);
+    }
+    75% {
+      transform: translateY(-12px) rotate(0.2deg);
+      filter: hue-rotate(270deg);
+    }
+  }
+
+  /* Override for any remaining shadcn elements */
+  .bg-background {
+    background: transparent !important;
+  }
+
+  /* Dark input styling */
+  input,
+  textarea,
+  select {
+    background: rgba(20, 30, 50, 0.8) !important;
+    border-color: rgba(139, 69, 255, 0.3) !important;
+    color: white !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    background: rgba(25, 35, 55, 0.9) !important;
+    border-color: rgba(0, 255, 255, 0.6) !important;
+    box-shadow: 0 0 0 2px rgba(0, 255, 255, 0.2) !important;
+  }
+
+  /* Dark select dropdown styling */
+  [role="listbox"],
+  [role="option"] {
+    background: rgba(20, 30, 50, 0.95) !important;
+    color: white !important;
+    border-color: rgba(139, 69, 255, 0.3) !important;
+  }
+
+  /* Dark dialog/modal styling */
+  [role="dialog"] {
+    background: rgba(15, 25, 45, 0.95) !important;
+    border: 1px solid rgba(139, 69, 255, 0.4) !important;
+  }
+
+  /* Dark text styling for better visibility */
+  .text-muted-foreground {
+    color: rgba(255, 255, 255, 0.7) !important;
+  }
+
+  /* Card backgrounds */
+  [data-radix-popper-content-wrapper] {
+    background: rgba(20, 30, 50, 0.95) !important;
+    border: 1px solid rgba(139, 69, 255, 0.3) !important;
+  }
+}
